@@ -93,8 +93,20 @@ bool packet_queue_is_full(const packet_queue *q)
 /* TODO: 用位运算完成封包，并填入校验和 */
 void command_pack_create(command_packet *pkt, uint8_t blink_count, uint8_t led_mask)
 {
+    pkt->checksum =pkt->checksum & 0x00 ;
+    pkt->header[0] =pkt->header[0] & 0x00;    
+    pkt->header[1] =pkt->header[1] & 0x00;
+    pkt->cmd =pkt->cmd & 0x00;
+
+    pkt->header[0] = pkt->header[0]|0x0A;
+    pkt->header[1] = pkt->header[1]|0x5A;
+    pkt->cmd = blink_count<<4|led_mask;
+    pkt->checksum = (uint8_t)(pkt->header[0]+pkt->header[1]+pkt->cmd);
+
     /* 在此实现 */
 }
+
+
 
 /* ================================================================
  * 题目 3：位运算解包（含校验）
@@ -109,6 +121,14 @@ void command_pack_create(command_packet *pkt, uint8_t blink_count, uint8_t led_m
 /* TODO: 用位运算校验包头和校验和，解出闪烁次数与 LED 掩码 */
 bool command_pack_unpack(const command_packet *pkt, uint8_t *blink_count, uint8_t *led_mask)
 {
+    uint16_t header_word = pkt->header[0]<<8|pkt->header[1];
+    if(header_word == HEADER_WORD && PACKET_CHECKSUM(pkt->cmd,pkt->header[0],pkt->header[1])== pkt->checksum) 
+    {
+        *blink_count = (pkt->cmd & 0xF0)>>4;
+        *led_mask = pkt->cmd & 0x0F;
+        return true;
+    }
+    return false;
     /* 在此实现 */
 }
 
