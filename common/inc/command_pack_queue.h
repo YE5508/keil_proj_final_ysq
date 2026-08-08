@@ -61,6 +61,7 @@ typedef struct
     uint8_t        head;
     uint8_t        tail;
     uint8_t        count;
+    uint16_t overflow_count;    // 队列满后丢了多少次数据
 } packet_queue;
 
 /* ================================================================
