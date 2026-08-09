@@ -25,6 +25,7 @@
 #include "led.h"
 #include "buzzer.h"
 #include "command_pack_queue.h"
+#include "state_machine.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -46,6 +47,7 @@
 
 /* USER CODE BEGIN PV */
 static packet_queue cmd_queue;
+static alarm_sys_mode state = 1;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -98,11 +100,11 @@ int main(void)
   buzzer_off();
 
   /* 初始化队列，封一个测试包并入队：LED1、LED2 闪烁 3 次 */
-  packet_queue_init(&cmd_queue);
+/*   packet_queue_init(&cmd_queue);
 
   command_packet test_pkt;
   command_pack_create(&test_pkt, 3U, LED_MASK_LED1 | LED_MASK_LED2);
-  packet_queue_push(&cmd_queue, &test_pkt);
+  packet_queue_push(&cmd_queue, &test_pkt); *///注释用于测试函数指针状态机
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -113,7 +115,7 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
     /* 出队 -> 解包 -> LED 执行 */
-    command_packet recv_pkt;
+/*     command_packet recv_pkt;
     uint8_t blink_count, led_mask;
     if (packet_queue_pop(&cmd_queue, &recv_pkt))
     {
@@ -121,7 +123,8 @@ int main(void)
         {
             command_led_execute(blink_count, led_mask);
         }
-    }
+    } *///注释用于测试函数指针状态机
+     state_process_one (state);
     /* USER CODE END 3 */
   }
   /* USER CODE END 3 */

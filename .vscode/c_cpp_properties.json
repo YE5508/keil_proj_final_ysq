@@ -10,11 +10,13 @@
                 "e:\\RC_EC\\keil_proj_final\\Drivers\\CMSIS\\Include",
                 "e:\\RC_EC\\keil_proj_final\\hardware\\inc",
                 "e:\\RC_EC\\keil_proj_final\\common\\inc",
+                "e:\\RC_EC\\keil_proj_final\\user\\inc",
                 "e:\\RC_EC\\keil_proj_final\\MDK-ARM",
                 "e:\\RC_EC\\keil_proj_final\\Core\\Src",
                 "e:\\RC_EC\\keil_proj_final\\hardware\\src",
                 "e:\\RC_EC\\keil_proj_final\\common\\src",
                 "e:\\RC_EC\\keil_proj_final\\Drivers\\STM32H7xx_HAL_Driver\\Src",
+                "e:\\RC_EC\\keil_proj_final\\user\\src",
                 "${default}"
             ],
             "defines": [

@@ -18,6 +18,7 @@ extern "C" {
 #define LED2_PIN      GPIO_PIN_4
 #define LED3_PIN      GPIO_PIN_5
 #define LED4_PIN      GPIO_PIN_6
+#define LED_COUNT 4
 
 #define LED_MASK_LED1 0x01
 #define LED_MASK_LED2 0x02
